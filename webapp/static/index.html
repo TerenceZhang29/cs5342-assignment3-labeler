@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto-scam labeler · Group 8</title>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Crypto-scam labeler</h1>
+    <p>Group 8 · CS 5342 · Bluesky</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-label" aria-controls="view-label" aria-selected="true">Label a post</button>
+    <button role="tab" id="tab-eval" aria-controls="view-eval" aria-selected="false">Evaluation</button>
+    <button role="tab" id="tab-tests" aria-controls="view-tests" aria-selected="false">Unit tests</button>
+  </nav>
+  <p class="offline"><span class="dot" aria-hidden="true"></span>Offline · never sends labels to Bluesky</p>
+</header>
+
+<main>
+  <!-- ============================== Label a post ============================== -->
+  <section id="view-label" role="tabpanel" aria-labelledby="tab-label" class="view label-view">
+    <form id="label-form" class="compose" autocomplete="off">
+      <label class="field">
+        <span>Post text</span>
+        <textarea id="text" rows="5" maxlength="3000" placeholder="Type a post, or pick an example below"></textarea>
+      </label>
+      <div class="row">
+        <label class="field">
+          <span>Author handle</span>
+          <input id="handle" value="promo.bsky.social" spellcheck="false">
+        </label>
+        <label class="field narrow">
+          <span>Account age (days)</span>
+          <input id="age" type="number" min="0" max="10000" step="1" value="3">
+        </label>
+      </div>
+      <button type="submit" class="primary" id="label-btn">Label post</button>
+      <p class="form-error" id="label-error" role="alert" hidden></p>
+
+      <h2 class="minor">Examples from our policy</h2>
+      <ul class="examples" id="examples"></ul>
+    </form>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="empty">
+        <p class="empty-title">No post labeled yet</p>
+        <p>Pick an example or type a post, then press <b>Label post</b>. You will see the label, the score against its threshold, and every signal behind the decision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Evaluation ============================== -->
+  <section id="view-eval" role="tabpanel" aria-labelledby="tab-eval" class="view" hidden>
+    <form id="eval-form" class="toolbar">
+      <fieldset class="seg">
+        <legend>Split</legend>
+        <label><input type="radio" name="split" value="test" checked><span>Test (held out)</span></label>
+        <label><input type="radio" name="split" value="dev"><span>Dev</span></label>
+        <label><input type="radio" name="split" value="all"><span>All</span></label>
+      </fieldset>
+      <fieldset class="seg">
+        <legend>Posts</legend>
+        <label><input type="radio" name="source" value="real" checked><span>Real</span></label>
+        <label><input type="radio" name="source" value="synthetic"><span>Synthetic</span></label>
+        <label><input type="radio" name="source" value="all"><span>Both</span></label>
+      </fieldset>
+      <button type="submit" class="primary" id="eval-btn">Run evaluation</button>
+    </form>
+    <div id="eval-out" aria-live="polite">
+      <div class="empty">
+        <p class="empty-title">Evaluation not run yet</p>
+        <p>Runs the full labeler over <code>data.csv</code>, offline, plus the keyword baseline and the signal-group ablations. Takes a few seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Unit tests ============================== -->
+  <section id="view-tests" role="tabpanel" aria-labelledby="tab-tests" class="view" hidden>
+    <div class="toolbar">
+      <p class="toolbar-note">Runs <code>python -m pytest -q</code> on this machine and streams the output.</p>
+      <button type="button" class="primary" id="tests-btn">Run unit tests</button>
+    </div>
+    <div class="tests-summary" id="tests-summary" aria-live="polite"></div>
+    <pre class="console" id="console" tabindex="0" aria-label="pytest output">Output appears here.</pre>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

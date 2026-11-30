@@ -30,7 +30,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Run the unit tests (97 tests, about 1 s, no network):
+Run the unit tests (102 tests, about 1 s, no network):
 
 ```bash
 python -m pytest -q
@@ -45,6 +45,19 @@ python evaluate.py --split test --show-errors
 This prints the report and writes `results/eval_report_test.md`, `results/predictions.csv`
 and `results/review_queue.jsonl`. Use `--split dev` for the tuning split or `--split all`
 for everything.
+
+### Demo web page (offline)
+
+A local page for demos: label any post and see the score, threshold and every signal behind
+the decision, rerun the evaluation, and run the unit tests live. It never contacts Bluesky
+and cannot emit labels.
+
+```bash
+python webapp/server.py
+```
+
+Then open http://127.0.0.1:8000. The Evaluation tab uses the same code as `evaluate.py` but
+writes nothing to `results/`.
 
 ### Live mode (optional, needs a Bluesky account)
 
@@ -164,6 +177,8 @@ HEAD requests per shortened link (cached).
 | `labeler-inputs/` | Reference lists: crypto terms, urgency phrases, shorteners, suspicious TLDs, official project domains, impersonation targets, MetaMask blocklist/allowlist snapshot (fetched 2026-11-26). |
 | `data.csv` | **Required.** 340 labeled posts (172 synthetic + 168 real). Schema is below. |
 | `evaluate.py` | Offline evaluation: metrics, keyword baseline, ablations, per-category table, efficiency. |
+| `webapp/` | Local demo page: `server.py` (Flask API over the labeler, `evaluate.py` and pytest) and `static/` (the page, its CSS/JS and self-hosted fonts). |
+| `demo.py` | Terminal demo: labels the policy examples, or any text passed as an argument. |
 | `run_labeler.py` | Live runner for post URLs (adapted from the starter's `test_labeler.py`). |
 | `collect_posts.py` | Crawls Bluesky search for real candidate posts to annotate. |
 | `tests/` | pytest suite: unit tests per module, router rules, policy Examples 1–7, metrics, and v2 regressions (`test_v2_changes.py`). |
