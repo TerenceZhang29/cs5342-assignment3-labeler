@@ -174,6 +174,7 @@ HEAD requests per shortened link (cached).
 | `pylabel/review_queue.py` | Ozone-style review queue (JSONL). |
 | `pylabel/ingest.py` | Builds `PostRecord`s from data.csv rows or the live Bluesky API. |
 | `pylabel/label.py` | Course starter code (Bluesky/Ozone helpers), unchanged. |
+| `pylabel/__init__.py` | Package exports (`PolicyProposalLabeler`, `PostRecord`, `Decision`, `Signal`). |
 | `labeler-inputs/` | Reference lists: crypto terms, urgency phrases, shorteners, suspicious TLDs, official project domains, impersonation targets, MetaMask blocklist/allowlist snapshot (fetched 2026-11-26). |
 | `data.csv` | **Required.** 340 labeled posts (172 synthetic + 168 real). Schema is below. |
 | `evaluate.py` | Offline evaluation: metrics, keyword baseline, ablations, per-category table, efficiency. |
@@ -182,8 +183,9 @@ HEAD requests per shortened link (cached).
 | `run_labeler.py` | Live runner for post URLs (adapted from the starter's `test_labeler.py`). |
 | `collect_posts.py` | Crawls Bluesky search for real candidate posts to annotate. |
 | `tests/` | pytest suite: unit tests per module, router rules, policy Examples 1–7, metrics, and v2 regressions (`test_v2_changes.py`). |
-| `results/` | Generated reports. `results/v1-frozen/` holds the first held-out run. |
+| `results/` | Generated reports from `evaluate.py`. `results/v1-frozen/` and `results/v1.1-frozen/` hold the earlier versions' held-out runs, kept for comparison. |
 | `annotation/` | Real Bluesky posts: all 584 candidates, the 168-post annotation sheet, Claude's draft labels (kept separate), and `merge_annotations.py` (Cohen's κ + merge into data.csv). |
+| `report-pack/` | Our report and demo source pack (PDF), the scripts that build it (`gather.py`, `build_pdf.py`, `data.json`), and the video script for Parts 3–5. |
 | `ANNOTATION.md` | Annotation rubric and procedure. |
 | `ITERATIONS.md` | What we changed and why (for the report and video). |
 | `PLAN.md` | Original implementation plan. |
